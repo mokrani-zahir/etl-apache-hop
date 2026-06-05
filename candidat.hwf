@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>candidat</name>
+  <name_sync_with_filename>N</name_sync_with_filename>
+  <description/>
+  <extended_description/>
+  <workflow_version/>
+  <workflow_status>0</workflow_status>
+  <created_user>-</created_user>
+  <created_date>2026/06/02 20:04:11.744</created_date>
+  <modified_user>-</modified_user>
+  <modified_date>2026/06/02 20:04:11.744</modified_date>
+  <parameters>
+    </parameters>
+  <actions>
+    <action>
+      <name>Start</name>
+      <description/>
+      <type>SPECIAL</type>
+      <attributes/>
+      <DayOfMonth>1</DayOfMonth>
+      <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+      <hour>12</hour>
+      <intervalMinutes>60</intervalMinutes>
+      <intervalSeconds>0</intervalSeconds>
+      <minutes>0</minutes>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <weekDay>1</weekDay>
+      <parallel>N</parallel>
+      <xloc>128</xloc>
+      <yloc>224</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Recuper le dataset candidat</name>
+      <description/>
+      <type>HTTP</type>
+      <attributes/>
+      <addfilenameresult>Y</addfilenameresult>
+      <date_time_added>Y</date_time_added>
+      <dest_fieldname/>
+      <file_appended>N</file_appended>
+      <headers>
+</headers>
+      <ignore_ssl>N</ignore_ssl>
+      <non_proxy_hosts/>
+      <password>Encrypted </password>
+      <proxy_host/>
+      <proxy_port/>
+      <run_every_row>N</run_every_row>
+      <targetfilename>${PROJECT_HOME}/staging/candidat_stg</targetfilename>
+      <targetfilename_extension>parquet</targetfilename_extension>
+      <upload_fieldname/>
+      <uploadfilename/>
+      <url>https://www.data.gouv.fr/api/1/datasets/r/4d3b35f6-0b22-4415-a24c-419a676312e2</url>
+      <url_fieldname/>
+      <username/>
+      <parallel>N</parallel>
+      <xloc>288</xloc>
+      <yloc>224</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Execute Transformation.</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <clear_files>N</clear_files>
+      <clear_rows>N</clear_rows>
+      <create_parent_folder>N</create_parent_folder>
+      <exec_per_row>N</exec_per_row>
+      <filename>${PROJECT_HOME}/candidat.hpl</filename>
+      <logext/>
+      <logfile/>
+      <loglevel>Basic</loglevel>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <params_from_previous>N</params_from_previous>
+      <run_configuration>local</run_configuration>
+      <set_append_logfile>N</set_append_logfile>
+      <set_logfile>N</set_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <parallel>N</parallel>
+      <xloc>480</xloc>
+      <yloc>224</yloc>
+      <attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Recuper le dataset candidat</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Recuper le dataset candidat</from>
+      <to>Execute Transformation.</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <notepads>
+  </notepads>
+  <attributes/>
+</workflow>
